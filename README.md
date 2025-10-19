@@ -16,7 +16,7 @@ This is the Node.js backend for our PFE management app. The goal is to build a R
 1.  **Clone the repo:**
 
     ```bash
-    git clone [https://github.com/YourUsername/pfe-backend-2026.git](https://github.com/inesCherif/pfe-backend-2026.git)
+    git clone https://github.com/inesCherif/pfe-backend-2026.git
     cd pfe-backend-2026
     ```
 
