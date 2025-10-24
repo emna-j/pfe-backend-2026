@@ -25,6 +25,22 @@ export const signin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        error: {
+          message: "Missing required fields",
+          code: "VALIDATION_ERROR",
+          details: [
+            {
+              field: !email ? "email" : "password",
+              message: !email ? "Email is required" : "Password is required",
+            },
+          ],
+        },
+      });
+    }
+
     // find the user by email
     const user = await User.findOne({ email: email });
     if (!user) {
