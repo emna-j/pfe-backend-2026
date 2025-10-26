@@ -73,6 +73,7 @@ Got the initial project foundation set up this week.
 
 **Update:**
 Implemented a **central validation system** that all teams will use
+Details:
 https://www.notion.so/Validation-System-298064ab645280498316f02386fbe796?source=copy_link
 
 #### How It Works
