@@ -46,3 +46,14 @@ export const isStudent = (req, res, next) => {
     next(new AppError("Access forbidden: Students only!", 403));
   }
 };
+
+export const isSupervisor = (req, res, next) => {
+  if (
+    req.auth.role === "university_supervisor" ||
+    req.auth.role === "company_supervisor"
+  ) {
+    next();
+  } else {
+    next(new AppError("Access forbidden: Supervisors only!", 403));
+  }
+};
