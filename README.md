@@ -67,6 +67,60 @@ Got the initial project foundation set up this week.
 
 ---
 
+## **Week 2 (Oct 20 - 26)**
+
+**Team:** A
+
+**Update:**
+Implemented a **central validation system** that all teams will use
+https://www.notion.so/Validation-System-298064ab645280498316f02386fbe796?source=copy_link
+
+#### How It Works
+
+Request → Validate (Zod) → Controller → Global Error Handler → Response
+
+#### What was added
+
+- Added **Zod validation** for clean validation of request data
+- Added **centralized error handling** to return consistent error format
+- Created **reusable validation pattern** so all teams can easily integrate validation in their routes
+
+---
+
+### How to Add Validation (For All Teams)
+
+1. Create validation schema
+
+```javascript
+// validations/projectValidation.js
+import { z } from "zod";
+
+export const projectSchema = z.object({
+  title: z.string().min(3, "Title must be at least 3 characters"),
+  description: z.string().optional(),
+});
+```
+
+2. Use it in your routes
+
+```javascript
+// routes/projects.js
+router.post("/", validate(projectSchema), createProject);
+```
+
+3. Done
+   Errors will automatically be formatted like this:
+
+```javascript
+{
+  "status": "error",
+  "message": "Validation failed: title: Title must be at least 3 characters"
+}
+
+```
+
+---
+
 ## Project Deadlines
 
 - **By Oct 26th:**

@@ -1,10 +1,6 @@
 import express from "express";
 import authRoutes from "./routes/auth.js";
-import {
-  testSaveValidation,
-  testManualValidate,
-  testValidateSync,
-} from "./tests/user-validation-test.js";
+import globalErrorHandler from "./middlewares/errorHandler.js";
 const app = express();
 
 app.use(express.json());
@@ -15,10 +11,6 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 
-testSaveValidation();
-
-//testManualValidate();
-
-//testValidateSync();
+app.use(globalErrorHandler);
 
 export default app;
