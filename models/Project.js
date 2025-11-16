@@ -38,19 +38,18 @@ const projectSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-
-    // sprints: [
-    //   {
-    //     type: mongoose.Schema.Types.ObjectId,
-    //     ref: "Sprint",
-    //   },
-    // ],
-    // userStories: [
-    //   {
-    //     type: mongoose.Schema.Types.ObjectId,
-    //     ref: "UserStory",
-    //   },
-    // ],
+    sprints: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Sprint",
+      },
+    ],
+    userStories: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "UserStory",
+      },
+    ],
   },
   {
     timestamps: true,
