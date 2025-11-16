@@ -158,6 +158,7 @@ export const updateSprint = catchAsync(async (req, res, next) => {
   });
 });
 
+//for updating only the statusS
 export const updateSprintStatus = catchAsync(async (req, res, next) => {
   const { id } = req.params;
   const { status } = req.body;

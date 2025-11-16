@@ -275,6 +275,13 @@ router.patch(
   updateSprint
 );
 
+router.patch(
+  "/:id/status",
+  isStudent,
+  validate(paramIdSchema, "params"),
+  validate(updateSprintStatusSchema, "body"),
+  updateSprintStatus
+);
 
 router.delete(
   "/:id",
