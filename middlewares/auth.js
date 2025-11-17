@@ -3,6 +3,7 @@ import User from "../models/User.js";
 import AppError from "../utils/appError.js";
 import catchAsync from "../utils/catchAsync.js";
 
+
 export const loggedMiddleware = catchAsync(async (req, res, next) => {
   // get token
   let token;

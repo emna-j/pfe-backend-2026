@@ -1,8 +1,13 @@
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import authRoutes from "./routes/auth.js";
 import projectRoutes from "./routes/project.js";
 import globalErrorHandler from "./middlewares/errorHandler.js";
 import swaggerDocs from "./swagger.js";
+import sprintRoutes from "./routes/sprint.js";
+import userStoryRoutes from "./routes/userStory.js";
+
 const app = express();
 
 app.use(express.json());
@@ -13,6 +18,8 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/project", projectRoutes);
+app.use("/api/project/:id/sprint", sprintRoutes);
+app.use("/api/project/:id/sprint/:id_sprint/userstory", userStoryRoutes);
 
 app.use(globalErrorHandler);
 
