@@ -9,7 +9,6 @@ import sprintRoutes from "./routes/sprint.js";
 import userStoryRoutes from "./routes/userStory.js";
 
 const app = express();
-
 app.use(express.json());
 swaggerDocs(app);
 app.get("/", (req, res) => {
@@ -19,7 +18,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/project", projectRoutes);
 app.use("/api/project/:id/sprint", sprintRoutes);
-app.use("/api/project/:id/sprint/:id_sprint/userstory", userStoryRoutes);
+app.use("/api/project/sprint/:id_sprint/userstory", userStoryRoutes);
 
 app.use(globalErrorHandler);
 

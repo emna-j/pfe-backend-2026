@@ -4,21 +4,29 @@ import AppError from "../utils/appError.js";
 
 // CREATE UN USERSTORY
 export const createUserStory = catchAsync(async (req, res, next) => {
-  const sprintId = req.params.id_sprint;
+  const { id_sprint } = req.params; // 👉 Sprint ID récupéré depuis l’URL
+  
+  const { nom, description, priorite } = req.body; 
 
-  const newStory = await UserStory.create({
-    ...req.body,
-    sprint: sprintId,
+  const newUserStory = await UserStory.create({
+    nom,
+    description,
+    priorite,
+    sprint: id_sprint,
   });
 
   res.status(201).json({
-    message: "User story créée avec succès",
-    model: newStory,
+    status: "success",
+    data: {
+      id: newUserStory._id,  
+      userStory: newUserStory
+    }
   });
 });
 
+
 // CHERCHER UN USERSTORY PAR ID
-export const getUserStory = catchAsync(async (req, res, next) => {
+export const getUserStoryById = catchAsync(async (req, res, next) => {
   const story = await UserStory.findById(req.params.id_userstory);
 
   if (!story) return next(new AppError("UserStory non trouvée", 404));
@@ -53,5 +61,23 @@ export const deleteUserStory = catchAsync(async (req, res, next) => {
 
   res.json({
     message: "UserStory supprimée",
+  });
+});
+
+// GET ALL USER STORIES FOR A SPECIFIC SPRINT
+export const getUserStoriesBySprint = catchAsync(async (req, res, next) => {
+  const sprintId = req.params.id_sprint;
+
+  // Chercher toutes les user stories liées à ce sprint
+  const stories = await UserStory.find({ sprint: sprintId });
+
+  if (!stories || stories.length === 0) {
+    return next(new AppError("Aucune user story trouvée pour ce sprint", 404));
+  }
+
+  res.json({
+    message: "Success",
+    results: stories.length,
+    model: stories,
   });
 });

@@ -1,23 +1,20 @@
 import express from "express";
 import {
   createUserStory,
-  getUserStory,
+  getUserStoryById,
   updateUserStory,
   deleteUserStory,
+  getUserStoriesBySprint,
 } from "../controllers/userStory.js";
-
-import { loggedMiddleware } from "../middlewares/auth.js";
-import { validate } from "../middlewares/validate.js";
-
-import {
-  createUserStorySchema,
-  updateUserStorySchema,
-  userStoryParamsSchema,
-} from "../validations/userStoryValidation.js";
 
 const router = express.Router({ mergeParams: true });
 
-router.use(loggedMiddleware);
+/**
+ * @swagger
+ * tags:
+ *   name: UserStories
+ *   description: Gestion des User Stories
+ */
 
 /**
  * @swagger
@@ -26,62 +23,55 @@ router.use(loggedMiddleware);
  *     UserStory:
  *       type: object
  *       properties:
- *         _id:
+ *         id:
  *           type: string
- *           example: "65d4f8a9c7b3e21f4a8c9c7d"
  *         nom:
  *           type: string
- *           example: "Créer la page de login"
  *         description:
  *           type: string
- *           example: "En tant qu'utilisateur, je peux me connecter"
  *         priorite:
  *           type: integer
- *           minimum: 1
- *           maximum: 5
- *           example: 3
- *         status:
- *           type: string
- *           enum: [todo, in_progress, done]
- *           example: "todo"
  *         sprint:
  *           type: string
- *           example: "65d4f8a9c7b3e21f4a8c9b2e"
- *         createdAt:
- *           type: string
- *           format: date-time
- *         updatedAt:
- *           type: string
- *           format: date-time
+ *
+ *     CreateUserStoryInput:
+ *       type: object
  *       required:
  *         - nom
  *         - description
  *         - priorite
- *         - sprint
- */
-
-/**
- * @swagger
- * tags:
- *   name: UserStory
- *   description: API gestion des User Stories
- */
-
-/**
- * @swagger
- * /api/project/{id}/sprint/{id_sprint}/userstory:
- *   post:
- *     summary: Créer une User Story
- *     tags: [UserStory]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
+ *       properties:
+ *         nom:
  *           type: string
- *         description: ID du projet
+ *           example: "Créer la page tableau"
+ *         description:
+ *           type: string
+ *           example: "En tant qu'utilisateur, je peux accéder à mon tableau."
+ *         priorite:
+ *           type: integer
+ *           example: 3
+ *
+ *     UpdateUserStoryInput:
+ *       type: object
+ *       properties:
+ *         nom:
+ *           type: string
+ *           example: "Modifier la page tableau"
+ *         description:
+ *           type: string
+ *           example: "Nouvelle description mise à jour"
+ *         priorite:
+ *           type: integer
+ *           example: 4
+ */
+
+/**
+ * @swagger
+ * /api/project/sprint/{id_sprint}/userstory:
+ *   post:
+ *     summary: Ajouter une nouvelle user story à un sprint
+ *     tags: [UserStories]
+ *     parameters:
  *       - in: path
  *         name: id_sprint
  *         required: true
@@ -93,118 +83,122 @@ router.use(loggedMiddleware);
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/UserStory'
+ *             $ref: '#/components/schemas/CreateUserStoryInput'
  *     responses:
  *       201:
- *         description: User Story créée avec succès
- *       400:
- *         description: Erreur de validation
- *       404:
- *         description: Sprint ou projet non trouvé
+ *         description: User story créée avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserStory'
  */
-router.post(
-  "/",
-  validate(createUserStorySchema, "body"),
-  createUserStory
-);
+router.post("/", createUserStory);
 
 /**
  * @swagger
- * /api/project/{id}/sprint/{id_sprint}/userstory/{id_userstory}:
+ * /api/project/sprint/{id_sprint}/userstory/{id_userstory}:
  *   get:
- *     summary: Récupérer une User Story par ID
- *     tags: [UserStory]
- *     security:
- *       - bearerAuth: []
+ *     summary: Récupérer une user story par son ID
+ *     tags: [UserStories]
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
  *       - in: path
  *         name: id_sprint
  *         required: true
+ *         schema:
+ *           type: string
  *       - in: path
  *         name: id_userstory
  *         required: true
+ *         schema:
+ *           type: string
  *     responses:
  *       200:
- *         description: User Story récupérée avec succès
- *       404:
- *         description: User Story non trouvée
+ *         description: User story récupérée avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserStory'
  */
-router.get(
-  "/:id_userstory",
-  validate(userStoryParamsSchema, "params"),
-  getUserStory
-);
+router.get("/:id_userstory", getUserStoryById);
 
 /**
  * @swagger
- * /api/project/{id}/sprint/{id_sprint}/userstory/{id_userstory}:
+ * /api/project/sprint/{id_sprint}/userstory/{id_userstory}:
  *   put:
- *     summary: Modifier une User Story
- *     tags: [UserStory]
- *     security:
- *       - bearerAuth: []
+ *     summary: Mettre à jour une user story
+ *     tags: [UserStories]
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
  *       - in: path
  *         name: id_sprint
  *         required: true
+ *         schema:
+ *           type: string
  *       - in: path
  *         name: id_userstory
  *         required: true
+ *         schema:
+ *           type: string
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/UserStory'
+ *             $ref: '#/components/schemas/UpdateUserStoryInput'
  *     responses:
  *       200:
- *         description: User Story mise à jour
- *       400:
- *         description: Erreur de validation
- *       404:
- *         description: User Story non trouvée
+ *         description: User story mise à jour avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserStory'
  */
-router.put(
-  "/:id_userstory",
-  validate(userStoryParamsSchema, "params"),
-  validate(updateUserStorySchema, "body"),
-  updateUserStory
-);
+router.put("/:id_userstory", updateUserStory);
 
 /**
  * @swagger
- * /api/project/{id}/sprint/{id_sprint}/userstory/{id_userstory}:
+ * /api/project/sprint/{id_sprint}/userstory/{id_userstory}:
  *   delete:
- *     summary: Supprimer une User Story
- *     tags: [UserStory]
- *     security:
- *       - bearerAuth: []
+ *     summary: Supprimer une user story
+ *     tags: [UserStories]
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
  *       - in: path
  *         name: id_sprint
  *         required: true
+ *         schema:
+ *           type: string
  *       - in: path
  *         name: id_userstory
  *         required: true
+ *         schema:
+ *           type: string
  *     responses:
- *       204:
- *         description: User Story supprimée avec succès
- *       404:
- *         description: User Story non trouvée
+ *       200:
+ *         description: User story supprimée avec succès
  */
-router.delete(
-  "/:id_userstory",
-  validate(userStoryParamsSchema, "params"),
-  deleteUserStory
-);
+router.delete("/:id_userstory", deleteUserStory);
+
+/**
+ * @swagger
+ * /api/project/sprint/{id_sprint}/userstories:
+ *   get:
+ *     summary: Récupérer toutes les user stories d’un sprint
+ *     tags: [UserStories]
+ *     parameters:
+ *       - in: path
+ *         name: id_sprint
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Liste des user stories récupérées avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/UserStory'
+ */
+router.get("/", getUserStoriesBySprint);
 
 export default router;
