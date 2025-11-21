@@ -30,13 +30,13 @@ const projectSchema = new mongoose.Schema(
       // ID University Supervisor
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      required: false,
     },
     companySupervisor: {
       // ID Company Supervisor
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      required: false,
     },
     sprints: [
       {
