@@ -19,6 +19,12 @@ const router = express.Router({ mergeParams: true });
 /**
  * @swagger
  * components:
+ *   securitySchemes:
+ *     bearerAuth:
+ *       type: http
+ *       scheme: bearer
+ *       bearerFormat: JWT
+ *
  *   schemas:
  *     UserStory:
  *       type: object
@@ -69,6 +75,8 @@ const router = express.Router({ mergeParams: true });
  * @swagger
  * /api/project/sprint/{id_sprint}/userstory:
  *   post:
+ *     security:
+ *       - bearerAuth: []
  *     summary: Ajouter une nouvelle user story à un sprint
  *     tags: [UserStories]
  *     parameters:
@@ -98,6 +106,8 @@ router.post("/", createUserStory);
  * @swagger
  * /api/project/sprint/{id_sprint}/userstory/{id_userstory}:
  *   get:
+ *     security:
+ *       - bearerAuth: []
  *     summary: Récupérer une user story par son ID
  *     tags: [UserStories]
  *     parameters:
@@ -125,6 +135,8 @@ router.get("/:id_userstory", getUserStoryById);
  * @swagger
  * /api/project/sprint/{id_sprint}/userstory/{id_userstory}:
  *   put:
+ *     security:
+ *       - bearerAuth: []
  *     summary: Mettre à jour une user story
  *     tags: [UserStories]
  *     parameters:
@@ -158,6 +170,8 @@ router.put("/:id_userstory", updateUserStory);
  * @swagger
  * /api/project/sprint/{id_sprint}/userstory/{id_userstory}:
  *   delete:
+ *     security:
+ *       - bearerAuth: []
  *     summary: Supprimer une user story
  *     tags: [UserStories]
  *     parameters:
@@ -181,6 +195,8 @@ router.delete("/:id_userstory", deleteUserStory);
  * @swagger
  * /api/project/sprint/{id_sprint}/userstories:
  *   get:
+ *     security:
+ *       - bearerAuth: []
  *     summary: Récupérer toutes les user stories d’un sprint
  *     tags: [UserStories]
  *     parameters:
