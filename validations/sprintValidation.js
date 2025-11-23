@@ -8,7 +8,7 @@ const objectIdSchema = z.string().refine(
   }
 );
 
-// Create Sprint Schema
+//  create Sprint Schema validation
 export const createSprintSchema = z
   .object({
     title: z
@@ -24,18 +24,14 @@ export const createSprintSchema = z
       .default(""),
 
     startDate: z
-      .string({
-        required_error: "Start date is required.",
-      })
-      .datetime({ message: "Invalid date format. Use ISO 8601 format." })
-      .or(z.date()),
+      .coerce.date({
+        errorMap: () => ({ message: "Start date must be a valid ISO date!" }),
+      }),
 
     endDate: z
-      .string({
-        required_error: "End date is required.",
-      })
-      .datetime({ message: "Invalid date format. Use ISO 8601 format." })
-      .or(z.date()),
+      .coerce.date({
+        errorMap: () => ({ message: "End date must be a valid ISO date!" }),
+      }),
 
     status: z
       .enum(["planned", "in progress", "completed", "cancelled"])
@@ -66,7 +62,7 @@ export const createSprintSchema = z
     }
   );
 
-// Update Sprint Schema (all fields optional)
+// update Sprint Schema validation
 export const updateSprintSchema = z
   .object({
     title: z
@@ -80,15 +76,15 @@ export const updateSprintSchema = z
       .optional(),
 
     startDate: z
-      .string()
-      .datetime({ message: "Invalid date format. Use ISO 8601 format." })
-      .or(z.date())
+      .coerce.date({
+        errorMap: () => ({ message: "Start date must be a valid ISO date!" }),
+      })
       .optional(),
 
     endDate: z
-      .string()
-      .datetime({ message: "Invalid date format. Use ISO 8601 format." })
-      .or(z.date())
+      .coerce.date({
+        errorMap: () => ({ message: "End date must be a valid ISO date!" }),
+      })
       .optional(),
 
     status: z
@@ -114,15 +110,7 @@ export const updateSprintSchema = z
     }
   );
 
-// Update Sprint Status Schema (separate for status-only updates)
-export const updateSprintStatusSchema = z.object({
-  status: z.enum(["planned", "in progress", "completed", "cancelled"], {
-    required_error: "Status is required.",
-    invalid_type_error: "Invalid status value.",
-  }),
-});
-
-// Param ID Schema (for route parameters)
+// Param ID Schema (for route params)
 export const paramIdSchema = z.object({
   id: objectIdSchema,
 });
