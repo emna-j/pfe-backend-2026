@@ -1,6 +1,7 @@
 import express from "express";
 import authRoutes from "./routes/auth.js";
 import globalErrorHandler from "./middlewares/errorHandler.js";
+import reportsRoutes from "./routes/reports.routes.js";
 const app = express();
 
 app.use(express.json());
@@ -10,6 +11,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/reports", reportsRoutes);
 
 app.use(globalErrorHandler);
 
