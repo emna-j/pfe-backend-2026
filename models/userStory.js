@@ -26,6 +26,13 @@ const userStorySchema = new mongoose.Schema(
       ref: "Sprint",
       required: true,
     },
+    Tasks: [
+                {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: "Task",
+                },
+            ],
+    
   },
   { timestamps: true }
 );
