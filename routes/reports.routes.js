@@ -25,7 +25,7 @@ const router = express.Router();
 router.post(
   "/upload",
   protect,
-  restrictTo("Etudiant"),
+  restrictTo("student"),
   upload.single("file"),
   validateReport(uploadReportSchema),
   uploadReport
@@ -44,7 +44,7 @@ router.get("/version/:id", protect, getReportVersion);
 router.post(
   "/html/sprint/:sprintId",
   protect,
-  restrictTo("Etudiant", "Encadrant entreprise", "Encadrant universitaire"),
+  restrictTo("student", "Encadrant entreprise", "Encadrant universitaire"),
   validateReport(generateSprintReportSchema),
   generateSprintHTML
 );
@@ -56,7 +56,7 @@ router.post(
 router.post(
   "/html/global/:projectId",
   protect,
-  restrictTo("Etudiant", "Encadrant entreprise", "Encadrant universitaire"),
+  restrictTo("student", "Encadrant entreprise", "Encadrant universitaire"),
   validateReport(generateGlobalReportSchema),
   generateGlobalHTML
 );
