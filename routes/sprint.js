@@ -131,9 +131,9 @@ router.get(
  *                 type: string
  *                 format: date
  *                 example: "2024-11-15"
- *              project:
- *                type: string
- *                example: "65d4f8a9c7b3e21f4a8c9b2e"
+ *               project:
+ *                 type: string
+ *                 example: "65d4f8a9c7b3e21f4a8c9b2e"
  *     responses:
  *       201:
  *         description: Sprint created successfully
