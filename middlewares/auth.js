@@ -3,6 +3,7 @@ import User from "../models/User.js";
 import AppError from "../utils/appError.js";
 import catchAsync from "../utils/catchAsync.js";
 
+
 export const loggedMiddleware = catchAsync(async (req, res, next) => {
   // get token
   let token;
@@ -44,5 +45,16 @@ export const isStudent = (req, res, next) => {
     next();
   } else {
     next(new AppError("Access forbidden: Students only!", 403));
+  }
+};
+
+export const isSupervisor = (req, res, next) => {
+  if (
+    req.auth.role === "university_supervisor" ||
+    req.auth.role === "company_supervisor"
+  ) {
+    next();
+  } else {
+    next(new AppError("Access forbidden: Supervisors only!", 403));
   }
 };
