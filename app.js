@@ -6,6 +6,7 @@ import projectRoutes from "./routes/project.js";
 import globalErrorHandler from "./middlewares/errorHandler.js";
 import swaggerDocs from "./swagger.js";
 import sprintRoutes from "./routes/sprint.js";
+import taskRouter from "./routes/task.js";
 
 const app = express();
 app.use(express.json());
@@ -17,6 +18,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/project", projectRoutes);
 app.use("/api/project/:id/sprint", sprintRoutes);
+app.use("/tasks", taskRouter);
 
 app.use(globalErrorHandler);
 
