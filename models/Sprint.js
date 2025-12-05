@@ -42,7 +42,7 @@ const sprintSchema = new mongoose.Schema(
 );
 
 // to ensure sprint names are unique within the same project
-sprintSchema.index({ project: 1, name: 1 }, { unique: true });
+sprintSchema.index({ project: 1, title: 1 }, { unique: true });
 
 // checking if endDate is chosen correctly after startDate
 sprintSchema.pre("save", function (next) {

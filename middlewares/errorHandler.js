@@ -7,7 +7,7 @@ const globalErrorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
 
-  // 1. Handle Zod validation errors
+  // Handle Zod validation errors
   if (err instanceof ZodError) {
     const errors = err.issues.map((issue) => {
       return `${issue.path[0]}: ${issue.message}`;
@@ -22,13 +22,27 @@ const globalErrorHandler = (err, req, res, next) => {
     error = new AppError(message, 400);
   }
 
-  // 2. Handle duplicate emails
+  // Handle duplicate key errors (for example: unique fields)
   if (err.code === 11000) {
-    const message = `Email already exists. Please use another email.`;
+    // Extract the field name from the error
+    const field = Object.keys(err.keyPattern)[0];
+    const value = err.keyValue[field];
+    
+    let message;
+    if (field === "email") {
+      message = `Email already exists. Please use another email!`;
+    } else if (field === "title") {
+      message = `Sprint with title "${value}" already exists for this project!`;
+    } else if (field === "student") {
+      message = `This student already has a project!`;
+    } else {
+      message = `Duplicate value for field: ${field}. Please use another value.`;
+    }
+    
     error = new AppError(message, 409);
   }
 
-  // Set defaults
+  // default error values
   error.statusCode = error.statusCode || 500;
   error.message = error.message || "Something went wrong!";
 

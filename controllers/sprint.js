@@ -32,7 +32,7 @@ export const createSprint = catchAsync(async (req, res, next) => {
   });
 });
 
-// GET ALL SPRINTS FOR A PROJECT
+// GET ALL SPRINTS FOR A CERTAIN PROJECT
 export const getProjectSprints = catchAsync(async (req, res, next) => {
   const { id: projectId } = req.params;
 
@@ -66,7 +66,7 @@ export const updateSprint = catchAsync(async (req, res, next) => {
   const sprint = await Sprint.findById(id_sprint);
   if (!sprint) return next(new AppError("Sprint not found", 404));
 
-  // Security: check sprint belongs to the student's project
+  // checking sprint belongs to the student's project
   const project = await Project.findById(sprint.project);
   if (!project) return next(new AppError("Project not found", 404));
 
@@ -77,8 +77,8 @@ export const updateSprint = catchAsync(async (req, res, next) => {
 
   // Update
   const updatedSprint = await Sprint.findByIdAndUpdate(id_sprint, req.body, {
-    new: true,
-    runValidators: true,
+    new: true, // to return the updated document
+    runValidators: true, // to enforce running schema validators on update
   });
 
   res.status(200).json({
@@ -95,7 +95,7 @@ export const deleteSprint = catchAsync(async (req, res, next) => {
   const sprint = await Sprint.findById(id_sprint);
   if (!sprint) return next(new AppError("Sprint not found", 404));
 
-  // Security: verify ownership
+  // verify that sprint belongs to the student's project
   const project = await Project.findById(sprint.project);
   if (!project) return next(new AppError("Project not found", 404));
 
@@ -109,31 +109,5 @@ export const deleteSprint = catchAsync(async (req, res, next) => {
   res.status(204).json({
     status: "success",
     message: "Sprint deleted",
-  });
-});
-
-// UPDATE STATUS ONLY
-export const updateSprintStatus = catchAsync(async (req, res, next) => {
-  const { id_sprint } = req.params;
-  const { status } = req.body;
-  const studentId = req.auth.userId;
-
-  const sprint = await Sprint.findById(id_sprint);
-  if (!sprint) return next(new AppError("Sprint not found", 404));
-
-  const project = await Project.findById(sprint.project);
-  if (!project) return next(new AppError("Project not found", 404));
-
-  if (project.student.toString() !== studentId)
-    return next(
-      new AppError("You are not allowed to update this sprint.", 403)
-    );
-
-  sprint.status = status;
-  await sprint.save();
-
-  res.status(200).json({
-    status: "success",
-    sprint,
   });
 });

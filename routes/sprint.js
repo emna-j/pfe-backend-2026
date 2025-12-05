@@ -5,24 +5,22 @@ import {
   getSprintById,
   updateSprint,
   deleteSprint,
-  updateSprintStatus,
 } from "../controllers/sprint.js";
 
 import {
   loggedMiddleware,
   isStudent,
-  isSupervisor,
 } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
 import {
   createSprintSchema,
   updateSprintSchema,
-  updateSprintStatusSchema,
   paramIdSchema,
   sprintParamsSchema,
 } from "../validations/sprintValidation.js";
 
 const router = express.Router({ mergeParams: true }); //to access parent route params
+router.use(loggedMiddleware);
 
 /**
  * @swagger
@@ -87,6 +85,12 @@ const router = express.Router({ mergeParams: true }); //to access parent route p
  *         description: Project not found
  */
 
+router.get(
+  "/",
+  validate(paramIdSchema, "params"),
+  getProjectSprints
+);
+
 /**
  * @swagger
  * /api/project/{id}/sprint:
@@ -141,6 +145,14 @@ const router = express.Router({ mergeParams: true }); //to access parent route p
  *         description: Project not found
  */
 
+router.post(
+  "/",
+  isStudent,
+  validate(paramIdSchema, "params"),
+  validate(createSprintSchema, "body"),
+  createSprint
+);
+
 /**
  * @swagger
  * /api/project/{id}/sprint/{id_sprint}:
@@ -170,6 +182,12 @@ const router = express.Router({ mergeParams: true }); //to access parent route p
  *       404:
  *         description: Sprint not found
  */
+
+router.get(
+  "/:id_sprint",
+  validate(sprintParamsSchema, "params"),
+  getSprintById
+);
 
 /**
  * @swagger
@@ -205,10 +223,10 @@ const router = express.Router({ mergeParams: true }); //to access parent route p
  *                 type: string
  *               startDate:
  *                 type: string
- *                 format: date-time
+ *                 format: date
  *               endDate:
  *                 type: string
- *                 format: date-time
+ *                 format: date
  *               status:
  *                 type: string
  *                 enum: [planned, in progress, completed, cancelled]
@@ -222,6 +240,14 @@ const router = express.Router({ mergeParams: true }); //to access parent route p
  *       404:
  *         description: Sprint not found
  */
+
+router.patch(
+  "/:id_sprint",
+  isStudent,
+  validate(sprintParamsSchema, "params"),
+  validate(updateSprintSchema, "body"),
+  updateSprint
+);
 
 /**
  * @swagger
@@ -253,33 +279,11 @@ const router = express.Router({ mergeParams: true }); //to access parent route p
  *         description: Sprint not found
  */
 
-router.use(loggedMiddleware);
-
-// Routes: /api/project/:id/sprint
-router
-  .route("/")
-  .get(validate(paramIdSchema, "params"), getProjectSprints)
-  .post(
-    isStudent,
-    validate(paramIdSchema, "params"),
-    validate(createSprintSchema, "body"),
-    createSprint
-  );
-
-// Routes: /api/project/:id/sprint/:id_sprint
-router
-  .route("/:id_sprint")
-  .get(validate(sprintParamsSchema, "params"), getSprintById)
-  .patch(
-    isStudent,
-    validate(sprintParamsSchema, "params"),
-    validate(updateSprintSchema, "body"),
-    updateSprint
-  )
-  .delete(
-    isStudent,
-    validate(sprintParamsSchema, "params"),
-    deleteSprint
-  );
+router.delete(
+  "/:id_sprint",
+  isStudent,
+  validate(sprintParamsSchema, "params"),
+  deleteSprint
+);
 
 export default router;
