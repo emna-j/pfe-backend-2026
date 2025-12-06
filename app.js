@@ -8,6 +8,7 @@ import globalErrorHandler from "./middlewares/errorHandler.js";
 import reportsRoutes from "./routes/reports.routes.js";
 import swaggerDocs from "./swagger.js";
 import sprintRoutes from "./routes/sprint.js";
+import userStoryRoutes from "./routes/userStory.js";
 import taskRouter from "./routes/task.js";
 import dashboardRoutes from "./routes/dashboard.js";
 
