@@ -1,10 +1,10 @@
 import jwt from "jsonwebtoken";
-import catchAsync from "../utils/catchAsync.js"; // Assure-toi que le path est correct
-import AppError from "../utils/appError.js"; // Assure-toi que le path est correct
-import User from "../models/User.js"; // Assure-toi que le path est correct
+import User from "../models/User.js";
+import AppError from "../utils/appError.js";
+import catchAsync from "../utils/catchAsync.js";
 
-// Middleware pour protéger les routes (vérifie token JWT)
-export const protect = catchAsync(async (req, res, next) => {
+export const loggedMiddleware = catchAsync(async (req, res, next) => {
+  // get token
   let token;
   if (
     req.headers.authorization &&
@@ -15,32 +15,45 @@ export const protect = catchAsync(async (req, res, next) => {
 
   if (!token) {
     return next(
-      new AppError("Vous n'êtes pas authentifié. Veuillez vous connecter.", 401)
+      new AppError("You are not logged in. Please log in to get access.", 401)
     );
   }
 
-  // Vérifie le token
-  const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  // verify token
+  const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
+  const userId = decodedToken.userId;
 
-  // Récupère l'user
-  const user = await User.findById(decoded.userId);
+  // check if user still exists
+  const user = await User.findById(userId);
   if (!user) {
-    return next(new AppError("Utilisateur non trouvé avec ce token.", 401));
+    return next(
+      new AppError("The user belonging to this token no longer exists.", 404)
+    );
   }
 
-  // Ajoute l'user à req
-  req.user = user;
+  // grant access
+  req.auth = {
+    userId: userId,
+    role: user.role,
+  };
   next();
 });
 
-// Middleware pour restreindre aux rôles spécifiques
-export const restrictTo =
-  (...roles) =>
-  (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
-      return next(
-        new AppError("Vous n'avez pas la permission pour cette action.", 403)
-      );
-    }
+export const isStudent = (req, res, next) => {
+  if (req.auth.role === "student") {
     next();
-  };
+  } else {
+    next(new AppError("Access forbidden: Students only!", 403));
+  }
+};
+
+export const isSupervisor = (req, res, next) => {
+  if (
+    req.auth.role === "university_supervisor" ||
+    req.auth.role === "company_supervisor"
+  ) {
+    next();
+  } else {
+    next(new AppError("Access forbidden: Supervisors only!", 403));
+  }
+};
