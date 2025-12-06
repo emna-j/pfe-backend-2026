@@ -1,6 +1,8 @@
 import express from "express";
 import authRoutes from "./routes/auth.js";
+import meetingsRoutes from "./routes/meetingRoutes.js"; 
 import globalErrorHandler from "./middlewares/errorHandler.js";
+
 const app = express();
 
 app.use(express.json());
@@ -10,7 +12,9 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/meetings", meetingsRoutes);
 
 app.use(globalErrorHandler);
 
 export default app;
+

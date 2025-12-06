@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const meetingSchema = new mongoose.Schema({
     title: {
@@ -16,6 +16,13 @@ const meetingSchema = new mongoose.Schema({
     dateCompleted: {
         type: Date
     },
+
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
+    },
+
     userStory: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'UserStory'
@@ -38,4 +45,6 @@ const meetingSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-module.exports = mongoose.model('Meeting', meetingSchema);
+const Meeting = mongoose.model('Meeting', meetingSchema);
+
+export default Meeting;
