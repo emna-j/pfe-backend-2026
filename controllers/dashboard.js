@@ -1,7 +1,7 @@
 import Project from "../models/Project.js";
 import Task from "../models/Task.js";
 import Meeting from "../models/Meeting.js";
-import Report from "../models/Report.js";
+import Report from "../models/reportHTML.model.js";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/appError.js";
 
