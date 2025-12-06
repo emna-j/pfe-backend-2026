@@ -1,7 +1,7 @@
 import Project from "../models/Project.js";
 import Task from "../models/Task.js";
 import Meeting from "../models/Meeting.js";
-import { Report } from "../models/reportHTML.model.js";
+import { ReportHTML } from "../models/reportHTML.model.js";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/appError.js";
 
@@ -26,7 +26,7 @@ export const getStudentDashboard = catchAsync(async (req, res, next) => {
   const meetings = await Meeting.find({ project: project._id })
     .sort({ date: -1 })
     .limit(5);
-  const reports = await Report.find({ project: project._id })
+  const reports = await ReportHTML.find({ project: project._id })
     .sort({ createdAt: -1 })
     .limit(5);
 
@@ -67,7 +67,7 @@ export const getSupervisorDashboard = catchAsync(async (req, res, next) => {
   const meetings = await Meeting.find({ supervisor: supervisorId })
     .sort({ date: -1 })
     .limit(5);
-  const reports = await Report.find({ supervisor: supervisorId })
+  const reports = await ReportHTML.find({ supervisor: supervisorId })
     .sort({ createdAt: -1 })
     .limit(5);
 
