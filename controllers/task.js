@@ -79,22 +79,26 @@ export const getAllTasksBySprint = catchAsync(async (req, res, next) => {
     });
   }
 
-  // 1️⃣ Vérifier si le sprint existe
-  const sprintDoc = await Sprint.findById(sprint).populate("userStories");
-  console.log("User Stories in Sprint:", sprintDoc.userStories);
+  // get all user stories under this sprint
+  const userStories = await UserStory.find({ sprint });
 
-  if (!sprintDoc) {
-    return res.status(404).json({
-      status: "fail",
-      message: "Sprint not found.",
+  console.log("User Stories found:", userStories);
+
+  const userStoryIds = userStories.map((us) => us._id);
+
+  // If no user stories → no tasks
+  if (userStoryIds.length === 0) {
+    return res.status(200).json({
+      status: "success",
+      results: 0,
+      data: { tasks: [] },
     });
   }
 
-  // 2️⃣ Récupérer IDs des user stories du sprint
-  const userStoryIds = sprintDoc.userStories.map((us) => us._id);
-
-  // 3️⃣ Récupérer toutes les tâches des user stories trouvées
-  const tasks = await Task.find({ userStory: { $in: userStoryIds } })
+  //  get all tasks under those user stories
+  const tasks = await Task.find({
+    userStory: { $in: userStoryIds },
+  })
     .populate("assignedTo", "email")
     .populate("userStory", "nom description")
     .sort({ createdAt: -1 });
