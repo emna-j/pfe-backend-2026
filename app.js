@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 import authRoutes from "./routes/auth.js";
+import meetingsRoutes from "./routes/meetingRoutes.js"; 
 import projectRoutes from "./routes/project.js";
 import userStoryRoutes from "./routes/userStory.js";
 import globalErrorHandler from "./middlewares/errorHandler.js";
@@ -19,6 +20,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/meetings", meetingsRoutes);
 app.use("/reports", reportsRoutes);
 app.use("/api/project", projectRoutes);
 app.use("/api/project/:id/sprint", sprintRoutes);
