@@ -20,8 +20,6 @@ const options = {
         description: "Development server",
       },
     ],
-
-    // 🔥 AJOUT DES SCHEMAS POUR FIXER LES ERREURS
     components: {
       securitySchemes: {
         bearerAuth: {
@@ -91,15 +89,17 @@ const options = {
     },
   },
 
-  // Où Swagger doit chercher les docs
+  // where to find API docs
   apis: ["./routes/*.js", "./controllers/*.js"],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
 
 const swaggerDocs = (app) => {
+  // Swagger page
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
+  // Docs in JSON format
   app.get("/api-docs.json", (req, res) => {
     res.setHeader("Content-Type", "application/json");
     res.send(swaggerSpec);

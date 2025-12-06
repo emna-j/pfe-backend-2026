@@ -1,8 +1,10 @@
-export const validate = (schema) => (req, res, next) => {
-  try {
-    schema.parse(req.body);
-    next();
-  } catch (error) {
-    next(error);
-  }
-};
+export const validate =
+  (schema, type = "body") =>
+  (req, res, next) => {
+    try {
+      schema.parse(req[type]);
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
