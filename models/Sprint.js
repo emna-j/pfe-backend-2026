@@ -54,6 +54,6 @@ sprintSchema.pre("save", function (next) {
     next();
 });
 
-const Sprint = mongoose.models.Sprint || mongoose.model('Sprint', SprintSchema);
+const Sprint = mongoose.models.Sprint || mongoose.model('Sprint', sprintSchema);
 
 export default Sprint;
