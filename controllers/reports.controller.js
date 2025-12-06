@@ -2,7 +2,7 @@ import path from "path";
 import fs from "fs";
 import { ReportVersion } from "../models/reportVersion.model.js";
 import { ReportHTML } from "../models/reportHTML.model.js";
-import { Project } from "../models/project.model.js"; // Ajout pour check access
+import Project from "../models/Project.js"; // Ajout pour check access
 import * as reportService from "../utils/report.js";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/appError.js";
