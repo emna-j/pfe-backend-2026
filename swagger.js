@@ -28,9 +28,69 @@ const options = {
           bearerFormat: "JWT",
         },
       },
+
+      schemas: {
+        // ==========================
+        // 📌 ReportVersion Schema
+        // ==========================
+        ReportVersion: {
+          type: "object",
+          properties: {
+            _id: { type: "string" },
+            project: { type: "string" },
+            fichier: { type: "string" },
+            version: { type: "string" },
+            notes: { type: "string" },
+            dateDepot: { type: "string", format: "date-time" },
+            uploadedBy: { type: "string" },
+            createdAt: { type: "string", format: "date-time" },
+            updatedAt: { type: "string", format: "date-time" },
+          },
+        },
+
+        // ==========================
+        // 📌 ReportHTML Schema
+        // ==========================
+        ReportHTML: {
+          type: "object",
+          properties: {
+            _id: { type: "string" },
+            project: { type: "string" },
+            sprint: { type: "string", nullable: true },
+            typeHTML: {
+              type: "string",
+              enum: ["Sprint", "Global"],
+            },
+            chemin: { type: "string" },
+            dateGeneration: {
+              type: "string",
+              format: "date-time",
+            },
+            generatedDataSnapshot: {
+              type: "object",
+              additionalProperties: true,
+            },
+            createdAt: { type: "string", format: "date-time" },
+            updatedAt: { type: "string", format: "date-time" },
+          },
+        },
+
+        // ==========================
+        // 📌 Error Response Schema
+        // ==========================
+        Error: {
+          type: "object",
+          properties: {
+            status: { type: "string", example: "error" },
+            message: { type: "string", example: "Une erreur est survenue" },
+          },
+        },
+      },
     },
   },
-  apis: ["./routes/*.js", "./controllers/*.js"], // where to find API docs
+
+  // where to find API docs
+  apis: ["./routes/*.js", "./controllers/*.js"],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
