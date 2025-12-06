@@ -6,7 +6,13 @@ import {
   deleteUserStory,
   getUserStoriesBySprint,
 } from "../controllers/userStory.js";
-
+import { validate } from "../middlewares/validate.js";
+import {
+  createUserStorySchema,
+  updateUserStorySchema,
+  objectIdSchema,
+} from "../validations/userStoryValidation.js";
+import { z } from "zod";
 const router = express.Router({ mergeParams: true });
 
 /**
@@ -100,7 +106,12 @@ const router = express.Router({ mergeParams: true });
  *             schema:
  *               $ref: '#/components/schemas/UserStory'
  */
-router.post("/", createUserStory);
+router.post(
+  "/",
+  validate(z.object({ id_sprint: objectIdSchema }), "params"),
+  validate(createUserStorySchema, "body"),
+  createUserStory
+);
 
 /**
  * @swagger
@@ -164,7 +175,18 @@ router.get("/:id_userstory", getUserStoryById);
  *             schema:
  *               $ref: '#/components/schemas/UserStory'
  */
-router.put("/:id_userstory", updateUserStory);
+router.put(
+  "/:id_userstory",
+  validate(
+    z.object({
+      id_sprint: objectIdSchema,
+      id_userstory: objectIdSchema,
+    }),
+    "params"
+  ),
+  validate(updateUserStorySchema, "body"),
+  updateUserStory
+);
 
 /**
  * @swagger
