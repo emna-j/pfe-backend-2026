@@ -9,6 +9,7 @@ import reportsRoutes from "./routes/reports.routes.js";
 import swaggerDocs from "./swagger.js";
 import sprintRoutes from "./routes/sprint.js";
 import taskRouter from "./routes/task.js";
+import dashboardRoutes from "./routes/dashboard.js";
 
 const app = express();
 app.use(express.json());
@@ -23,6 +24,7 @@ app.use("/api/project", projectRoutes);
 app.use("/api/project/:id/sprint", sprintRoutes);
 app.use("/api/project/sprint/:id_sprint/userstory", userStoryRoutes);
 app.use("/tasks", taskRouter);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.use(globalErrorHandler);
 
