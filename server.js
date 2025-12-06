@@ -2,7 +2,6 @@ import http from "http";
 import app from "./app.js";
 import mongoose from "mongoose";
 import "dotenv/config";
-import swaggerDocs from "./swagger.js";
 const port = process.env.PORT || 5000;
 app.set("port", port);
 
@@ -20,4 +19,3 @@ mongoose
     console.log("Unable to connect to Database!");
     console.error(error);
   });
-swaggerDocs(app);
