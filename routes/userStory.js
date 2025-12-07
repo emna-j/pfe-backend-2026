@@ -123,11 +123,6 @@ router.post(
  *     tags: [UserStories]
  *     parameters:
  *       - in: path
- *         name: id_sprint
- *         required: true
- *         schema:
- *           type: string
- *       - in: path
  *         name: id_userstory
  *         required: true
  *         schema:
@@ -145,17 +140,12 @@ router.get("/:id_userstory", getUserStoryById);
 /**
  * @swagger
  * /api/project/sprint/{id_sprint}/userstory/{id_userstory}:
- *   put:
+ *   patch:
  *     security:
  *       - bearerAuth: []
  *     summary: Mettre à jour une user story
  *     tags: [UserStories]
  *     parameters:
- *       - in: path
- *         name: id_sprint
- *         required: true
- *         schema:
- *           type: string
  *       - in: path
  *         name: id_userstory
  *         required: true
@@ -175,11 +165,10 @@ router.get("/:id_userstory", getUserStoryById);
  *             schema:
  *               $ref: '#/components/schemas/UserStory'
  */
-router.put(
+router.patch(
   "/:id_userstory",
   validate(
     z.object({
-      id_sprint: objectIdSchema,
       id_userstory: objectIdSchema,
     }),
     "params"
@@ -197,11 +186,6 @@ router.put(
  *     summary: Supprimer une user story
  *     tags: [UserStories]
  *     parameters:
- *       - in: path
- *         name: id_sprint
- *         required: true
- *         schema:
- *           type: string
  *       - in: path
  *         name: id_userstory
  *         required: true
