@@ -10,16 +10,16 @@ import AppError from "../utils/appError.js";
 // Utilitaire pour vérifier l'accès au projet
 const checkProjectAccess = async (projectId, auth) => {
   const project = await Project.findById(projectId).populate(
-    "student company_supervisor university_supervisor"
-  ); // Assume refs to User
+    "student companySupervisor universitySupervisor"
+  ); // Corrected to camelCase (matches schema)
   if (!project) {
     throw new AppError("Projet introuvable", 404);
   }
   const userId = auth.userId;
   if (
     !project.student?._id.equals(userId) &&
-    !project.company_supervisor?._id.equals(userId) &&
-    !project.university_supervisor?._id.equals(userId)
+    !project.companySupervisor?._id.equals(userId) &&
+    !project.universitySupervisor?._id.equals(userId)
   ) {
     throw new AppError("Vous n'êtes pas associé à ce projet", 403);
   }
@@ -28,12 +28,18 @@ const checkProjectAccess = async (projectId, auth) => {
 
 // ---------------------------
 // 1) UPLOAD RAPPORT PDF/WORD
-// ---------------------------
 export const uploadReport = catchAsync(async (req, res, next) => {
   const { projectId, version, notes } = req.body;
 
-  // Vérif accès projet (seul étudiant, mais rôle déjà checké en middleware)
-  await checkProjectAccess(projectId, req.auth);
+  // Vérif accès projet
+  const project = await checkProjectAccess(projectId, req.auth);
+
+  // Restriction specs: Seul l’étudiant peut uploader
+  if (!project.student?._id.equals(req.auth.userId)) {
+    return next(
+      new AppError("Seuls les étudiants peuvent uploader des rapports", 403)
+    );
+  }
 
   if (!req.file) {
     return next(new AppError("Aucun fichier n'a été uploadé.", 400));
@@ -46,8 +52,15 @@ export const uploadReport = catchAsync(async (req, res, next) => {
     version,
     notes,
     filePath,
-    userId: req.auth.userId, // Changé en req.auth
+    userId: req.auth.userId,
   });
+
+  // Defensive initialization and association
+  if (!project.reportVersions) {
+    project.reportVersions = [];
+  }
+  project.reportVersions.push(report._id);
+  await project.save();
 
   res.status(201).json({
     status: "success",
@@ -154,7 +167,7 @@ export const generateGlobalHTML = catchAsync(async (req, res, next) => {
 
   const projectData = await reportService.fetchProjectData(projectId); // Pour stats
   const htmlReport = await reportService.generateGlobalReport(projectId);
-  const stats = reportService.calculateGlobalStats(projectData); // Assume implémenté
+  const stats = reportService.calculateProjectStats(projectData); // Corrected to match utils/report.js (calculateProjectStats, not calculateGlobalStats)
 
   res.status(201).json({
     status: "success",

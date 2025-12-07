@@ -21,7 +21,7 @@ if (!fs.existsSync(REPORTS_DIR)) {
 // -------------------------------------------------------------------------------------
 // HELPER: Calculer les statistiques d'une User Story
 // -------------------------------------------------------------------------------------
-const calculateUserStoryStats = (userStory) => {
+export const calculateUserStoryStats = (userStory) => {
   const tasks = userStory.tasks || [];
   const totalTasks = tasks.length;
   const doneTasks = tasks.filter((task) => task.status === "Done").length;
@@ -48,7 +48,7 @@ const calculateUserStoryStats = (userStory) => {
 // -------------------------------------------------------------------------------------
 // HELPER: Calculer les statistiques d'un Sprint
 // -------------------------------------------------------------------------------------
-const calculateSprintStats = (sprint) => {
+export const calculateSprintStats = (sprint) => {
   const userStories = sprint.userStories || [];
   const totalUserStories = userStories.length;
 
@@ -102,7 +102,7 @@ const calculateSprintStats = (sprint) => {
 // -------------------------------------------------------------------------------------
 // HELPER: Calculer les statistiques globales du projet
 // -------------------------------------------------------------------------------------
-const calculateProjectStats = (project) => {
+export const calculateProjectStats = (project) => {
   const sprints = project.sprints || [];
   const totalSprints = sprints.length;
 
@@ -840,7 +840,7 @@ export const fetchSprintData = async (projectId, sprintId) => {
     path: "userStories",
     populate: [
       {
-        path: "tasks",
+        path: "Tasks",
         populate: ["history"],
       },
     ],
@@ -865,7 +865,7 @@ export const fetchProjectData = async (projectId) => {
           path: "userStories",
           populate: [
             {
-              path: "tasks",
+              path: "Tasks",
               populate: ["history"],
             },
           ],
