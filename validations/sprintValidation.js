@@ -101,6 +101,6 @@ export const projectIdParamSchema = z.object({
 });
 // Params schema for sprint routes
 export const sprintParamsSchema = z.object({
-  id: objectIdSchema, // project ID
+  // id: objectIdSchema, // project ID
   id_sprint: objectIdSchema, // sprint ID
 });

@@ -66,15 +66,6 @@ export const updateSprint = catchAsync(async (req, res, next) => {
   const sprint = await Sprint.findById(id_sprint);
   if (!sprint) return next(new AppError("Sprint not found", 404));
 
-  // checking sprint belongs to the student's project
-  const project = await Project.findById(sprint.project);
-  if (!project) return next(new AppError("Project not found", 404));
-
-  if (project.student.toString() !== studentId)
-    return next(
-      new AppError("You are not allowed to update this sprint.", 403)
-    );
-
   // Update
   const updatedSprint = await Sprint.findByIdAndUpdate(id_sprint, req.body, {
     new: true, // to return the updated document
@@ -94,15 +85,6 @@ export const deleteSprint = catchAsync(async (req, res, next) => {
 
   const sprint = await Sprint.findById(id_sprint);
   if (!sprint) return next(new AppError("Sprint not found", 404));
-
-  // verify that sprint belongs to the student's project
-  const project = await Project.findById(sprint.project);
-  if (!project) return next(new AppError("Project not found", 404));
-
-  if (project.student.toString() !== studentId)
-    return next(
-      new AppError("You are not allowed to delete this sprint.", 403)
-    );
 
   await Sprint.findByIdAndDelete(id_sprint);
 
