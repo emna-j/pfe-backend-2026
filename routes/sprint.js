@@ -146,19 +146,14 @@ router.post(
 
 /**
  * @swagger
- * /api/project/{id}/sprint/{id_sprint}:
+ * /api/project/sprint/{id_sprint}:
  *   get:
  *     summary: Get sprint by ID
  *     tags: [Sprint]
  *     security:
  *       - bearerAuth: []
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *         description: Project ID
+ *
  *       - in: path
  *         name: id_sprint
  *         required: true
@@ -182,19 +177,14 @@ router.get(
 
 /**
  * @swagger
- * /api/project/{id}/sprint/{id_sprint}:
+ * /api/project/sprint/{id_sprint}:
  *   patch:
  *     summary: Update sprint (Students only)
  *     tags: [Sprint]
  *     security:
  *       - bearerAuth: []
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *         description: Project ID
+ *
  *       - in: path
  *         name: id_sprint
  *         required: true
@@ -242,19 +232,14 @@ router.patch(
 
 /**
  * @swagger
- * /api/project/{id}/sprint/{id_sprint}:
+ * /api/project/sprint/{id_sprint}:
  *   delete:
  *     summary: Delete sprint (Students only)
  *     tags: [Sprint]
  *     security:
  *       - bearerAuth: []
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *         description: Project ID
+ *
  *       - in: path
  *         name: id_sprint
  *         required: true
