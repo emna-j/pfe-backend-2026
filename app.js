@@ -24,7 +24,7 @@ app.use("/api/auth", authRoutes);
 app.use("/meetings", meetingsRoutes);
 app.use("/reports", reportsRoutes);
 app.use("/api/project", projectRoutes);
-app.use("/api/project/sprint", sprintRoutes);
+app.use("/api/project/:id/sprint", sprintRoutes);
 app.use("/api/project/sprint/:id_sprint/userstory", userStoryRoutes);
 app.use("/tasks", taskRouter);
 app.use("/api/dashboard", dashboardRoutes);
