@@ -38,6 +38,7 @@ const meetingController = {
     if (!meeting) return res.status(404).json({ message: "Meeting not found" });
     res.json({ message: "Meeting deleted successfully" });
   }
+  
 };
 
 export default meetingController;

@@ -11,6 +11,7 @@ import swaggerDocs from "./swagger.js";
 import sprintRoutes from "./routes/sprint.js";
 import taskRouter from "./routes/task.js";
 import dashboardRoutes from "./routes/dashboard.js";
+import validationRoutes from "./routes/validations.js";
 
 const app = express();
 app.use(express.json());
@@ -20,13 +21,15 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/meetings", meetingsRoutes);
+app.use("/meetings", meetingsRoutes);
 app.use("/reports", reportsRoutes);
 app.use("/api/project", projectRoutes);
 app.use("/api/project/:id/sprint", sprintRoutes);
 app.use("/api/project/sprint/:id_sprint/userstory", userStoryRoutes);
 app.use("/tasks", taskRouter);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/validations", validationRoutes);
+
 
 app.use(globalErrorHandler);
 
