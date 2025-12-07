@@ -146,7 +146,7 @@ router.post(
 
 /**
  * @swagger
- * /api/project/sprint/{id_sprint}:
+ * /api/project/{id}/sprint/{id_sprint}:
  *   get:
  *     summary: Get sprint by ID
  *     tags: [Sprint]
@@ -177,7 +177,7 @@ router.get(
 
 /**
  * @swagger
- * /api/project/sprint/{id_sprint}:
+ * /api/project/{id}/sprint/{id_sprint}:
  *   patch:
  *     summary: Update sprint (Students only)
  *     tags: [Sprint]
@@ -232,7 +232,7 @@ router.patch(
 
 /**
  * @swagger
- * /api/project/sprint/{id_sprint}:
+ * /api/project/{id}/sprint/{id_sprint}:
  *   delete:
  *     summary: Delete sprint (Students only)
  *     tags: [Sprint]

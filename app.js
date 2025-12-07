@@ -16,7 +16,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/project", projectRoutes);
-app.use("/api/project/sprint", sprintRoutes);
+app.use("/api/project/:id/sprint", sprintRoutes);
 
 app.use(globalErrorHandler);
 
