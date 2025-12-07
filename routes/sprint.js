@@ -7,10 +7,7 @@ import {
   deleteSprint,
 } from "../controllers/sprint.js";
 
-import {
-  loggedMiddleware,
-  isStudent,
-} from "../middlewares/auth.js";
+import { loggedMiddleware, isStudent } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
 import {
   createSprintSchema,
@@ -85,11 +82,7 @@ router.use(loggedMiddleware);
  *         description: Project not found
  */
 
-router.get(
-  "/",
-  validate(paramIdSchema, "params"),
-  getProjectSprints
-);
+router.get("/", validate(paramIdSchema, "params"), getProjectSprints);
 
 /**
  * @swagger
@@ -131,9 +124,7 @@ router.get(
  *                 type: string
  *                 format: date
  *                 example: "2024-11-15"
- *               project:
- *                 type: string
- *                 example: "65d4f8a9c7b3e21f4a8c9b2e"
+ *
  *     responses:
  *       201:
  *         description: Sprint created successfully
