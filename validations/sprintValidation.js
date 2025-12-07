@@ -1,12 +1,11 @@
 import { z } from "zod";
 
 // Custom validator for MongoDB ObjectId
-const objectIdSchema = z.string().refine(
-  (val) => /^[0-9a-fA-F]{24}$/.test(val),
-  {
+const objectIdSchema = z
+  .string()
+  .refine((val) => /^[0-9a-fA-F]{24}$/.test(val), {
     message: "Invalid ObjectId format",
-  }
-);
+  });
 
 //  create Sprint Schema validation
 export const createSprintSchema = z
@@ -18,37 +17,22 @@ export const createSprintSchema = z
       .min(3, "Sprint title must be at least 3 characters long.")
       .trim(),
 
-    description: z
-      .string()
-      .optional()
-      .default(""),
+    description: z.string().optional().default(""),
 
-    startDate: z
-      .coerce.date({
-        errorMap: () => ({ message: "Start date must be a valid ISO date!" }),
-      }),
+    startDate: z.coerce.date({
+      errorMap: () => ({ message: "Start date must be a valid ISO date!" }),
+    }),
 
-    endDate: z
-      .coerce.date({
-        errorMap: () => ({ message: "End date must be a valid ISO date!" }),
-      }),
+    endDate: z.coerce.date({
+      errorMap: () => ({ message: "End date must be a valid ISO date!" }),
+    }),
 
     status: z
       .enum(["planned", "in progress", "completed", "cancelled"])
       .optional()
       .default("planned"),
 
-    project: objectIdSchema.refine(
-      (val) => val !== undefined,
-      {
-        message: "Project ID is required.",
-      }
-    ),
-
-    userStories: z
-      .array(objectIdSchema)
-      .optional()
-      .default([]),
+    userStories: z.array(objectIdSchema).optional().default([]),
   })
   .refine(
     (data) => {
@@ -71,18 +55,16 @@ export const updateSprintSchema = z
       .trim()
       .optional(),
 
-    description: z
-      .string()
-      .optional(),
+    description: z.string().optional(),
 
-    startDate: z
-      .coerce.date({
+    startDate: z.coerce
+      .date({
         errorMap: () => ({ message: "Start date must be a valid ISO date!" }),
       })
       .optional(),
 
-    endDate: z
-      .coerce.date({
+    endDate: z.coerce
+      .date({
         errorMap: () => ({ message: "End date must be a valid ISO date!" }),
       })
       .optional(),
@@ -91,9 +73,7 @@ export const updateSprintSchema = z
       .enum(["planned", "in progress", "completed", "cancelled"])
       .optional(),
 
-    userStories: z
-      .array(objectIdSchema)
-      .optional(),
+    userStories: z.array(objectIdSchema).optional(),
   })
   .refine(
     (data) => {
@@ -121,6 +101,6 @@ export const projectIdParamSchema = z.object({
 });
 // Params schema for sprint routes
 export const sprintParamsSchema = z.object({
-  id: objectIdSchema,         // project ID
-  id_sprint: objectIdSchema,  // sprint ID
+  id: objectIdSchema, // project ID
+  id_sprint: objectIdSchema, // sprint ID
 });
