@@ -1,8 +1,9 @@
+import dotenv from "dotenv";
+dotenv.config();
 import http from "http";
 import app from "./app.js";
 import mongoose from "mongoose";
 import "dotenv/config";
-
 const port = process.env.PORT || 5000;
 app.set("port", port);
 
